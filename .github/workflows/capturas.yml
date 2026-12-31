@@ -45,12 +45,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { equipo: iphone, modelo: "iPhone 17", ios: "", maquina: xcode-27 }
-          - { equipo: ipad, modelo: "iPad Air 11-inch", ios: "", maquina: xcode-27 }
-          # El iPad real está en la 26 y xcode-27 solo trae simuladores de la 27.
-          - { equipo: ipad-26, modelo: "iPad Air 11-inch", ios: "26.2", maquina: macos-26 }
+          - { equipo: iphone, modelo: "iPhone 17" }
+          - { equipo: ipad, modelo: "iPad Air 11-inch" }
     name: ${{ matrix.equipo }}
-    runs-on: ${{ matrix.maquina }}
+    runs-on: xcode-27
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -59,7 +57,7 @@ jobs:
           name: simulador
       - run: ditto -x -k Espacio-simulador.zip .
       - name: Abrir la app y tomar capturas
-        run: bash scripts/capturas.sh Espacio.app "${{ matrix.equipo }}" "${{ matrix.modelo }}" "${{ matrix.ios }}"
+        run: bash scripts/capturas.sh Espacio.app "${{ matrix.equipo }}" "${{ matrix.modelo }}"
       - uses: actions/upload-artifact@v7
         with:
           name: capturas-${{ matrix.equipo }}

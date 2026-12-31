@@ -1,7 +1,7 @@
 #!/bin/bash
 # Abre la app con datos ficticios en un simulador y guarda capturas de cada caso en capturas/.
 # Uso: capturas.sh RUTA.app NOMBRE MODELO [VERSION_DE_IOS]
-#   capturas.sh Espacio.app ipad-26 "iPad Air 11-inch" 26.2
+#   capturas.sh Espacio.app ipad "iPad Air 11-inch" 27.2
 # Solo funciona en macOS con Xcode (GitHub Actions).
 set -euo pipefail
 

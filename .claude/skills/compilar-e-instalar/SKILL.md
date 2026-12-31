@@ -25,6 +25,7 @@ En esta PC no hay Xcode ni simulador. La única comprobación real del código e
    gh run list --workflow compilar.yml --limit 1
    gh run watch <id> --exit-status
    ```
+   Las pruebas unitarias corren aparte, en `pruebas.yml`: también deben quedar en verde.
 4. Si falla, lee `gh run view <id> --log-failed` y busca las líneas con `error:`. Corrige la causa, no el síntoma. Si el mismo error vuelve dos veces, detente y replantea.
 5. Descarga y mira las capturas, que usan datos ficticios:
    ```bash

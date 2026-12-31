@@ -61,9 +61,9 @@ Copia más ligera, comparación antes y después, y el original solo se borra si
 
 ## Estado
 
-- [ ] Skills descargadas
-- [ ] Repositorio creado
-- [ ] Primera compilación en verde
+- [x] Skills descargadas
+- [x] Repositorio creado
+- [x] Primera compilación en verde
 - [ ] Fase 1
 - [ ] Fase 2
 - [ ] Fase 3

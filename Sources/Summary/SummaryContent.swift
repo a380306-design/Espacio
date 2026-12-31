@@ -12,7 +12,9 @@ struct SummaryContent: View {
             LibrarySection()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, Metrics.screenPadding)
-        .padding(.vertical, Metrics.itemSpacing)
+        // El margen del sistema: es el mismo del título y cambia entre iPhone y iPad.
+        .scenePadding(.horizontal)
+        .padding(.top, Metrics.itemSpacing)
+        .padding(.bottom, Metrics.screenPadding)
     }
 }

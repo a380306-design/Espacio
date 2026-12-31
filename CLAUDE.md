@@ -15,7 +15,7 @@ El plan, las fases y el estado están en `INSTRUCCIONES.md`. Los datos de mis eq
 
 - Mi PC es Windows y no tengo Mac. Aquí no se puede compilar ni abrir la app: se hace en GitHub Actions con la máquina `xcode-27`.
 - Cuenta de Apple gratuita: la app caduca a los 7 días. Sin notificaciones push y, por ahora, sin widgets ni extensiones.
-- Versión mínima: iOS y iPadOS 26.0, así que Liquid Glass está siempre disponible y no hace falta diseño alterno. Lo exclusivo de iOS 27 va dentro de `if #available(iOS 27, *)`, porque el iPad está en la 26.
+- Versión mínima: iOS y iPadOS 26.0, así que Liquid Glass está siempre disponible y no hace falta diseño alterno. Lo exclusivo de iOS 27 va dentro de `if #available(iOS 27, *)` mientras la versión mínima siga siendo la 26, aunque mis dos equipos ya están en la 27.
 - El proyecto de Xcode sale de `project.yml` con XcodeGen. Nunca subas el `.xcodeproj`.
 
 ## Límites de iOS
