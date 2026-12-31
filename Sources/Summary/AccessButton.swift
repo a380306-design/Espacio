@@ -6,6 +6,7 @@ struct AccessButton: View {
 
     @Environment(PhotoLibrary.self) private var library
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -25,7 +26,7 @@ struct AccessButton: View {
         .frame(maxWidth: Metrics.actionWidth)
         // En iPad queda alineado con el mensaje, no suelto en el centro.
         .frame(maxWidth: .infinity, alignment: .leading)
-        .scenePadding(.horizontal)
+        .padding(.horizontal, Metrics.screenMargin(for: horizontalSizeClass))
     }
 
     private func resolve() {

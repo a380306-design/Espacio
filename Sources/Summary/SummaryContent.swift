@@ -5,6 +5,8 @@ struct SummaryContent: View {
     let storage: DeviceStorage?
     let didFail: Bool
 
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             StorageSection(storage: storage, didFail: didFail)
@@ -12,9 +14,8 @@ struct SummaryContent: View {
             LibrarySection()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        // El margen del sistema: es el mismo del título y cambia entre iPhone y iPad.
-        .scenePadding(.horizontal)
+        .padding(.horizontal, Metrics.screenMargin(for: horizontalSizeClass))
         .padding(.top, Metrics.itemSpacing)
-        .padding(.bottom, Metrics.screenPadding)
+        .padding(.bottom, Metrics.cardPadding)
     }
 }
