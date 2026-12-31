@@ -9,10 +9,13 @@ permissions:
 concurrency:
   group: capturas
   cancel-in-progress: true
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
 jobs:
-  capturas:
+  simulador:
     runs-on: xcode-27
-    timeout-minutes: 40
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - name: Generar el proyecto de Xcode
@@ -25,12 +28,51 @@ jobs:
             -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build \
+            ARCHS=arm64 \
             build
-      - name: Abrir la app y tomar capturas
-        run: bash scripts/capturas.sh build/Build/Products/Debug-iphonesimulator/Espacio.app
+      - name: Empaquetar
+        # En zip, porque los artefactos sueltos pierden el permiso de ejecución.
+        run: ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/Espacio.app Espacio-simulador.zip
       - uses: actions/upload-artifact@v7
         with:
-          name: capturas
+          name: simulador
+          path: Espacio-simulador.zip
+          if-no-files-found: error
+          retention-days: 1
+  equipos:
+    needs: simulador
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { equipo: iphone, modelo: "iPhone 17", ios: "", maquina: xcode-27 }
+          - { equipo: ipad, modelo: "iPad Air 11-inch", ios: "", maquina: xcode-27 }
+          # El iPad real está en la 26 y xcode-27 solo trae simuladores de la 27.
+          - { equipo: ipad-26, modelo: "iPad Air 11-inch", ios: "26.2", maquina: macos-26 }
+    name: ${{ matrix.equipo }}
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: simulador
+      - run: ditto -x -k Espacio-simulador.zip .
+      - name: Abrir la app y tomar capturas
+        run: bash scripts/capturas.sh Espacio.app "${{ matrix.equipo }}" "${{ matrix.modelo }}" "${{ matrix.ios }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: capturas-${{ matrix.equipo }}
           path: capturas
           if-no-files-found: error
+          retention-days: 1
+  juntar:
+    needs: equipos
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/upload-artifact/merge@v7
+        with:
+          name: capturas
+          pattern: capturas-*
           retention-days: 7

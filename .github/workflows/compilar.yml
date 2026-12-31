@@ -9,6 +9,9 @@ permissions:
 concurrency:
   group: compilar
   cancel-in-progress: true
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
 jobs:
   ipa:
     runs-on: xcode-27

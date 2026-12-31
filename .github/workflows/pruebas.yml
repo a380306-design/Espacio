@@ -1,0 +1,29 @@
+name: Pruebas
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["Sources/**", "Tests/**", "project.yml", ".github/workflows/pruebas.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: pruebas
+  cancel-in-progress: true
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+jobs:
+  pruebas:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generar el proyecto de Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Correr las pruebas
+        run: |
+          xcodebuild test -project Espacio.xcodeproj -scheme Espacio \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
+            -derivedDataPath build

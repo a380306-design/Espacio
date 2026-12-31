@@ -33,6 +33,16 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  EspacioTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Espacio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.espacio.limpieza.pruebas
+        GENERATE_INFOPLIST_FILE: "YES"
 schemes:
   Espacio:
     build:
@@ -40,3 +50,6 @@ schemes:
         Espacio: all
     run:
       config: Debug
+    test:
+      config: Debug
+      targets: [EspacioTests]

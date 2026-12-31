@@ -21,6 +21,10 @@ nonisolated struct LibrarySummary: Equatable, Sendable {
 
     private static func count(_ type: PHAssetMediaType, subtype: PHAssetMediaSubtype? = nil) -> Int {
         let options = PHFetchOptions()
+        // Solo lo que la persona puede borrar: ni ocultas, ni álbumes compartidos, ni sincronizadas desde una computadora.
+        options.includeHiddenAssets = false
+        options.includeAssetSourceTypes = .typeUserLibrary
+        options.wantsIncrementalChangeDetails = false
         if let subtype {
             options.predicate = NSPredicate(format: "(mediaSubtypes & %d) != 0", subtype.rawValue)
         }

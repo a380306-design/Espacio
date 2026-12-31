@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct CountTile: View {
-    let title: LocalizedStringKey
+    let title: LocalizedStringResource
     let count: Int
     let systemImage: String
 
@@ -18,7 +18,8 @@ struct CountTile: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Metrics.cardPadding)
-        .background(.fill.tertiary, in: .rect(cornerRadius: Metrics.cardRadius))
+        // Fondo opaco: el texto secundario perdería contraste directamente sobre el líquido.
+        .background(.background.secondary, in: .rect(cornerRadius: Metrics.cardRadius))
         .accessibilityElement(children: .combine)
     }
 }

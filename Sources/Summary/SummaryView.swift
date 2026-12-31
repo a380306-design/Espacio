@@ -3,18 +3,26 @@ import SwiftUI
 struct SummaryView: View {
     @Environment(PhotoLibrary.self) private var library
     @Environment(\.scenePhase) private var scenePhase
-    @State private var storage = DeviceStorage.read()
+    @State private var storage: DeviceStorage?
+    @State private var didFail = false
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
-                    StorageSection(storage: storage)
-                    LibrarySection()
+            // Solo hay desplazamiento cuando no cabe: iPhone horizontal, ventanas chicas o texto muy grande.
+            ViewThatFits(in: .vertical) {
+                SummaryContent(storage: storage, didFail: didFail)
+                ScrollView {
+                    SummaryContent(storage: storage, didFail: didFail)
                 }
-                .frame(maxWidth: Metrics.readableWidth, alignment: .leading)
-                .padding(Metrics.screenPadding)
-                .frame(maxWidth: .infinity)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background {
+                LevelBackground(level: storage?.usedFraction ?? 0)
+            }
+            .safeAreaBar(edge: .bottom) {
+                if let issue = library.accessIssue {
+                    AccessButton(issue: issue)
+                }
             }
             .navigationTitle("Espacio")
             .toolbar {
@@ -31,7 +39,8 @@ struct SummaryView: View {
     }
 
     private func reload() async {
-        storage = DeviceStorage.read()
+        storage = await DeviceStorage.read()
+        didFail = storage == nil
         await library.refresh()
     }
 }
