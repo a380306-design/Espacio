@@ -1,0 +1,41 @@
+name: Compilar app
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["Sources/**", "project.yml", ".github/workflows/compilar.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: compilar
+  cancel-in-progress: true
+jobs:
+  ipa:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generar el proyecto de Xcode
+        run: |
+          xcodebuild -version
+          brew install xcodegen
+          xcodegen generate
+      - name: Compilar sin firma
+        run: |
+          xcodebuild -project Espacio.xcodeproj -scheme Espacio \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            build
+      - name: Empaquetar el IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Espacio.app Payload/
+          zip -qry Espacio.ipa Payload
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Espacio-ipa
+          path: Espacio.ipa
+          if-no-files-found: error
+          retention-days: 14

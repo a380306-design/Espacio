@@ -1,0 +1,22 @@
+# Generado
+*.xcodeproj
+Generated/
+build/
+Payload/
+capturas/
+dist/
+*.ipa
+.DS_Store
+
+# Personal: no se sube
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Skills de terceros: se bajan con scripts/descargar-skills.sh
+.claude/skills/swiftui-expert-skill/
+.claude/skills/swiftui-liquid-glass/
+.claude/skills/swift-concurrency/
+.claude/skills/axiom-media/
+.claude/skills/axiom-vision/
+.claude/skills/background-execution/
+.claude/skills/swiftui-pro/

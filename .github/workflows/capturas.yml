@@ -1,0 +1,36 @@
+name: Capturas
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["Sources/**", "project.yml", "scripts/capturas.sh", ".github/workflows/capturas.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: capturas
+  cancel-in-progress: true
+jobs:
+  capturas:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generar el proyecto de Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Compilar para el simulador
+        run: |
+          xcodebuild -project Espacio.xcodeproj -scheme Espacio \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            build
+      - name: Abrir la app y tomar capturas
+        run: bash scripts/capturas.sh build/Build/Products/Debug-iphonesimulator/Espacio.app
+      - uses: actions/upload-artifact@v7
+        with:
+          name: capturas
+          path: capturas
+          if-no-files-found: error
+          retention-days: 7
